@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kenzo.Fx Academy : formation au trading, SMC, ICT, CRT, analyse technique et gestion du risque.">
+<title>Kenzo.Fx Academy | Trading Education</title>
+
+<style>
+:root {
+  --gold: #d6ad55;
+  --gold-light: #f4d58a;
+  --black: #090a0c;
+  --panel: #121419;
+  --text: #f4f4f4;
+  --muted: #a7a7a7;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,10,12,.96);
+  border-bottom: 1px solid #29251b;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+nav a { color: #ddd; font-size: 14px; }
+nav a:hover { color: var(--gold); }
+
+.language {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.hero {
+  min-height: 620px;
+  padding: 110px 8%;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 80% 40%, #47371955, transparent 45%),
+    linear-gradient(120deg,#090a0c,#15130e);
+}
+
+.hero-content { max-width: 760px; }
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 75px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+h1 span, .gold { color: var(--gold); }
+
+.hero p {
+  color: #c5c5c5;
+  max-width: 620px;
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  padding: 13px 24px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.button-outline {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 12px 22px;
+  border-radius: 5px;
+  margin-left: 10px;
+}
+
+section { padding: 85px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.section-title p { color: var(--muted); }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 22px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid #302a1d;
+  padding: 30px;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.card p { color: #bbb; }
+
+.price {
+  font-size: 34px;
+  font-weight: bold;
+  color: var(--gold);
+  margin: 18px 0;
+}
+
+.price small { font-size: 14px; color: #aaa; }
+
+.about {
+  background: #101115;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 800px;
+  margin: auto;
+}
+
+.about-content p { color: #bbb; margin-top: 15px; }
+
+.contact {
+  text-align: center;
+  background: linear-gradient(120deg,#17130b,#090a0c);
+}
+
+footer {
+  padding: 30px 8%;
+  text-align: center;
+  color: #888;
+  border-top: 1px solid #29251b;
+  font-size: 13px;
+}
+
+footer strong { color: var(--gold); }
+
+.notice {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 22px;
+}
+
+@media(max-width:750px) {
+  header { flex-wrap: wrap; }
+  nav { width: 100%; flex-wrap: wrap; gap: 14px; }
+  .hero { padding: 85px 7%; }
+  .button-outline { margin: 12px 0 0; }
+  section { padding: 65px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">KENZO.FX ACADEMY</a>
+
+  <nav>
+    <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+    <a href="#formation" data-fr="Formation" data-en="Training">Formation</a>
+    <a href="#signaux" data-fr="Signaux" data-en="Signals">Signaux</a>
+    <a href="#apropos" data-fr="À propos" data-en="About">À propos</a>
+    <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+    <button class="language" id="languageButton" onclick="toggleLanguage()">EN</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="eyebrow" data-fr="L'excellence dans l'apprentissage du trading" data-en="Excellence in trading education">
+      L'excellence dans l'apprentissage du trading
+    </div>
+
+    <h1>
+      <span>KENZO.FX</span><br>
+      <span data-fr="ACADEMY" data-en="ACADEMY">ACADEMY</span>
+    </h1>
+
+    <p data-fr="Développez vos connaissances des marchés financiers grâce à une formation structurée, de l'analyse technique aux concepts SMC, ICT et CRT."
+       data-en="Develop your financial market knowledge through structured training, from technical analysis to SMC, ICT and CRT concepts.">
+      Développez vos connaissances des marchés financiers grâce à une formation structurée, de l'analyse technique aux concepts SMC, ICT et CRT.
+    </p>
+
+    <a href="#formation" class="button" data-fr="Découvrir la formation" data-en="Discover the training">Découvrir la formation</a>
+    <a href="https://wa.me/237681350696" target="_blank" rel="noopener" class="button-outline" data-fr="Nous contacter" data-en="Contact us">Nous contacter</a>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="section-title">
+    <h2 data-fr="Notre formation complète" data-en="Our complete training">Notre formation complète</h2>
+    <p data-fr="Un parcours pédagogique du niveau débutant vers un niveau avancé."
+       data-en="A learning path from beginner to advanced level.">
+      Un parcours pédagogique du niveau débutant vers un niveau avancé.
+    </p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <h3 data-fr="Analyse technique" data-en="Technical analysis">Analyse technique</h3>
+      <p data-fr="Comprendre les graphiques, les tendances, les structures de marché et les mouvements de prix."
+         data-en="Understand charts, trends, market structure and price movements.">
+        Comprendre les graphiques, les tendances, les structures de marché et les mouvements de prix.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Smart Money Concepts</h3>
+      <p data-fr="Découvrir les notions de liquidité, de structure et de déséquilibre des marchés."
+         data-en="Explore liquidity, market structure and market imbalances.">
+        Découvrir les notions de liquidité, de structure et de déséquilibre des marchés.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>ICT & CRT</h3>
+      <p data-fr="Étudier les concepts ICT et CRT et leurs applications dans l'analyse des marchés."
+         data-en="Study ICT and CRT concepts and their applications in market analysis.">
+        Étudier les concepts ICT et CRT et leurs applications dans l'analyse des marchés.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 data-fr="Gestion du risque" data-en="Risk management">Gestion du risque</h3>
+      <p data-fr="Apprendre les principes de gestion du capital, du risque et de la discipline."
+         data-en="Learn capital management, risk control and discipline principles.">
+        Apprendre les principes de gestion du capital, du risque et de la discipline.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 data-fr="Psychologie du trading" data-en="Trading psychology">Psychologie du trading</h3>
+      <p data-fr="Comprendre l'importance de la patience, de la discipline et de la maîtrise émotionnelle."
+         data-en="Understand the importance of patience, discipline and emotional control.">
+        Comprendre l'importance de la patience, de la discipline et de la maîtrise émotionnelle.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 data-fr="Coaching individuel" data-en="Individual coaching">Coaching individuel</h3>
+      <p data-fr="Un accompagnement pédagogique selon les modalités convenues avec l'Académie."
+         data-en="Educational support according to the terms agreed with the Academy.">
+        Un accompagnement pédagogique selon les modalités convenues avec l'Académie.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="signaux">
+  <div class="section-title">
+    <h2 data-fr="Nos offres" data-en="Our offers">Nos offres</h2>
+    <p data-fr="Choisissez le service qui correspond à vos objectifs d'apprentissage."
+       data-en="Choose the service that matches your learning goals.">
+      Choisissez le service qui correspond à vos objectifs d'apprentissage.
+    </p>
+  </div>
+
+  <div class="cards">
+    <article class="card">
+      <h3 data-fr="Formation complète" data-en="Complete training">Formation complète</h3>
+      <div class="price">80 000 <small>FCFA</small></div>
+      <p data-fr="Formation complète en trading, du niveau débutant vers un niveau avancé."
+         data-en="Complete trading training, from beginner to advanced level.">
+        Formation complète en trading, du niveau débutant vers un niveau avancé.
+      </p>
+      <br>
+      <a class="button" href="https://wa.me/237681350696?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20la%20formation%20compl%C3%A8te."
+         target="_blank" rel="noopener" data-fr="Contacter pour s'inscrire" data-en="Contact to enroll">
+        Contacter pour s'inscrire
+      </a>
+    </article>
+
+    <article class="card">
+      <h3 data-fr="Signaux mensuels" data-en="Monthly signals">Signaux mensuels</h3>
+      <div class="price">30 000 <small>FCFA / <span data-fr="mois" data-en="month">mois</span></small></div>
+      <p data-fr="Service distinct de la formation. Les signaux comportent des risques et ne garantissent aucun bénéfice."
+         data-en="Separate service from the training. Signals involve risk and do not guarantee profits.">
+        Service distinct de la formation. Les signaux comportent des risques et ne garantissent aucun bénéfice.
+      </p>
+      <br>
+      <a class="button" href="https://wa.me/237681350696?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20les%20signaux%20mensuels."
+         target="_blank" rel="noopener" data-fr="Demander des informations" data-en="Request information">
+        Demander des informations
+      </a>
+    </article>
+  </div>
+</section>
+
+<section class="about" id="apropos">
+  <div class="about-content">
+    <div class="eyebrow">KENZO.FX ACADEMY</div>
+    <h2 data-fr="Apprendre. Comprendre. Progresser." data-en="Learn. Understand. Progress.">
+      Apprendre. Comprendre. Progresser.
+    </h2>
+    <p data-fr="Kenzo.Fx Academy est une initiative de formation consacrée à l'apprentissage des marchés financiers et au développement des compétences en analyse et en gestion du risque."
+       data-en="Kenzo.Fx Academy is a training initiative focused on learning financial markets and developing analysis and risk management skills.">
+      Kenzo.Fx Academy est une initiative de formation consacrée à l'apprentissage des marchés financiers et au développement des compétences en analyse et en gestion du risque.
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2 data-fr="Prêt à nous contacter ?" data-en="Ready to contact us?">Prêt à nous contacter ?</h2>
+    <p data-fr="Échangeons directement sur WhatsApp pour toute demande d'information et d'inscription."
+       data-en="Contact us directly on WhatsApp for information and enrollment.">
+      Échangeons directement sur WhatsApp pour toute demande d'information et d'inscription.
+    </p>
+  </div>
+  <a class="button" href="https://wa.me/237681350696" target="_blank" rel="noopener">
+    WhatsApp : +237 681 35 06 96
+  </a>
+  <p class="notice" data-fr="Le paiement est organisé directement avec l'Académie après prise de contact. Aucun paiement n'est effectué sur ce site."
+     data-en="Payment is arranged directly with the Academy after contact. No payment is made on this website.">
+    Le paiement est organisé directement avec l'Académie après prise de contact. Aucun paiement n'est effectué sur ce site.
+  </p>
+</section>
+</main>
+
+<footer>
+  <strong>KENZO.FX ACADEMY</strong>
+  <p>© 2026 Kenzo.Fx Academy — <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></p>
+  <p data-fr="Le trading comporte des risques financiers. Aucun résultat n'est garanti. Ce site présente une activité de formation et ne constitue pas un conseil financier."
+     data-en="Trading involves financial risk. No results are guaranteed. This website presents an educational service and does not constitute financial advice.">
+    Le trading comporte des risques financiers. Aucun résultat n'est garanti. Ce site présente une activité de formation et ne constitue pas un conseil financier.
+  </p>
+</footer>
+
+<script>
+let currentLanguage = "fr";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "fr" ? "en" : "fr";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-fr][data-en]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  document.getElementById("languageButton").textContent =
+    currentLanguage === "fr" ? "EN" : "FR";
+}
+</script>
+
+</body>
+</html>
