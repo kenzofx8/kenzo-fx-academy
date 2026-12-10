@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documents | Kenzo.Fx Academy</title>
+<style>
+:root {
+  --gold: #d4af37;
+  --black: #080a0e;
+  --panel: #121720;
+  --text: #edf0f5;
+  --muted: #a4adba;
+  --border: #303947;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+header {
+  padding: 25px 7%;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.brand {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+a { color: var(--gold); text-decoration: none; }
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 55px 20px;
+}
+h1, h2 { color: var(--gold); }
+h1 { font-size: 38px; line-height: 1.2; }
+.intro { color: var(--muted); max-width: 750px; }
+.notice {
+  background: #211d11;
+  border: 1px solid #806b2d;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 30px 0;
+}
+.document {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+.document summary {
+  cursor: pointer;
+  padding: 22px;
+  color: var(--gold);
+  font-size: 19px;
+  font-weight: bold;
+}
+.content { padding: 0 25px 25px; }
+.content h3 { color: var(--gold); margin-top: 25px; }
+.content p, .content li { color: #d4d9e1; }
+.actions { margin-top: 20px; }
+button {
+  background: var(--gold);
+  color: #111;
+  border: 0;
+  padding: 11px 19px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+@media(max-width:600px) {
+  h1 { font-size: 29px; }
+  header { padding: 20px; }
+  .content { padding: 0 17px 20px; }
+}
+@media print {
+  body { background: white; color: black; }
+  header, footer, .actions, .notice { display: none; }
+  main { max-width: 100%; }
+  .document { background: white; border: 1px solid #aaa; break-inside: avoid; }
+  .document summary, h1, h2, .content h3 { color: #8a6b12; }
+  .content p, .content li { color: black; }
+  details:not([open]) > .content { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">KENZO.FX ACADEMY</div>
+  <a href="index.html">← Retour à l'accueil</a>
+</header>
+
+<main>
+  <h1>Documents et engagements</h1>
+  <p class="intro">
+    Retrouvez ici les règles, engagements et principes de protection
+    applicables aux activités pédagogiques de Kenzo.Fx Academy.
+  </p>
+
+  <div class="notice">
+    <strong>Important :</strong>
+    Ces textes sont des projets de documents à compléter et à faire
+    vérifier avant toute utilisation officielle. Ils ne constituent
+    pas une garantie de validité juridique. Pour les personnes mineures,
+    l'intervention et l'accord du représentant légal sont nécessaires.
+  </div>
+
+  <details class="document" open>
+    <summary>01 — Accord de confidentialité</summary>
+    <div class="content">
+      <h3>Objet</h3>
+      <p>
+        Le présent projet définit les règles de confidentialité relatives
+        aux informations pédagogiques et aux échanges privés dans le cadre
+        des activités de Kenzo.Fx Academy.
+      </p>
+
+      <h3>Informations confidentielles</h3>
+      <p>Sont notamment concernées :</p>
+      <ul>
+        <li>Les supports de formation non publics.</li>
+        <li>Les analyses, méthodes et stratégies pédagogiques.</li>
+        <li>Les échanges privés entre les participants et l'Académie.</li>
+        <li>Les informations personnelles communiquées dans le cadre de la formation.</li>
+      </ul>
+
+      <h3>Engagements des participants</h3>
+      <p>
+        Le participant s'engage à ne pas diffuser, vendre, publier ou
+        transmettre les informations confidentielles sans autorisation
+        écrite préalable.
+      </p>
+
+      <h3>Engagements de l'Académie</h3>
+      <p>
+        L'Académie s'engage à traiter les informations personnelles
+        conformément aux règles applicables et à limiter leur utilisation
+        aux finalités annoncées.
+      </p>
+
+      <h3>Exceptions</h3>
+      <p>
+        Les informations déjà publiques, obtenues légalement auprès d'une
+        autre source ou dont la divulgation est légalement exigée ne sont
+        pas couvertes par cette obligation.
+      </p>
+
+      <h3>Durée</h3>
+      <p>
+        La durée et les conditions de confidentialité devront être
+        précisées dans la version définitive du document.
+      </p>
+    </div>
+  </details>
+
+  <details class="document">
+    <summary>02 — Engagement de l'étudiant</summary>
+    <div class="content">
+      <h3>Objet de la formation</h3>
+      <p>
+        Kenzo.Fx Academy propose un programme pédagogique consacré
+        à l'apprentissage des marchés financiers, de l'analyse technique,
+        du SMC, de l'ICT, du CRT, de la gestion du risque et de la psychologie
+        du trading.
+      </p>
+
+      <h3>Engagements de l'Académie</h3>
+      <ul>
+        <li>Présenter les contenus pédagogiques annoncés.</li>
+        <li>Communiquer les modalités de formation.</li>
+        <li>Préciser les conditions d'accompagnement et de support.</li>
+        <li>Informer les étudiants des éventuelles modifications du programme.</li>
+      </ul>
+
+      <h3>Engagements de l'étudiant</h3>
+      <ul>
+        <li>Respecter les autres participants.</li>
+        <li>Ne pas redistribuer les supports sans autorisation.</li>
+        <li>Suivre les consignes pédagogiques.</li>
+        <li>Comprendre que le trading comporte des risques financiers.</li>
+      </ul>
+
+      <h3>Tarifs annoncés</h3>
+      <ul>
+        <li>Formation complète : 80 000 FCFA.</li>
+        <li>Signaux mensuels : 30 000 FCFA.</li>
+      </ul>
+      <p>
+        Les signaux hebdomadaires ne disposent pas encore d'un tarif
+        définitif et ne sont donc pas proposés dans ce document.
+      </p>
+
+      <h3>Paiement et inscription</h3>
+      <p>
+        Aucun paiement n'est effectué directement sur le site.
+        Les modalités sont communiquées après prise de contact.
+        L'inscription est confirmée manuellement par l'Académie.
+      </p>
+
+      <h3>Risques financiers</h3>
+      <p>
+        Les contenus et signaux sont fournis à des fins pédagogiques
+        et informatives. Ils ne garantissent aucun bénéfice.
+        Chaque décision de trading comporte un risque de perte.
+      </p>
+    </div>
+  </details>
+
+  <details class="document">
+    <summary>03 — Règlement intérieur</summary>
+    <div class="content">
+      <h3>Respect et comportement</h3>
+      <ul>
+        <li>Respecter les formateurs et les autres étudiants.</li>
+        <li>Éviter les insultes, menaces et comportements discriminatoires.</li>
+        <li>Maintenir des échanges constructifs.</li>
+      </ul>
+
+      <h3>Utilisation des contenus</h3>
+      <ul>
+        <li>Ne pas partager les identifiants d'accès personnels.</li>
+        <li>Ne pas enregistrer ou republier les cours sans autorisation.</li>
+        <li>Ne pas revendre les supports de formation.</li>
+      </ul>
+
+      <h3>Communication</h3>
+      <p>
+        Les étudiants doivent utiliser les canaux de communication
+        communiqués par l'Académie et respecter les horaires et délais
+        annoncés.
+      </p>
+
+      <h3>Mesures en cas de manquement</h3>
+      <p>
+        Selon la gravité et après examen de la situation, l'Académie
+        pourra adresser un avertissement ou suspendre un accès,
+        dans le respect des conditions applicables et des droits
+        du participant.
+      </p>
+    </div>
+  </details>
+
+  <details class="document">
+    <summary>04 — Protection de la propriété intellectuelle</summary>
+    <div class="content">
+      <h3>Contenus protégés</h3>
+      <p>
+        Les supports pédagogiques originaux, vidéos, textes, présentations,
+        documents, visuels et méthodes créés par Kenzo.Fx Academy sont
+        susceptibles d'être protégés par les règles de propriété
+        intellectuelle applicables.
+      </p>
+
+      <h3>Droits d'utilisation de l'étudiant</h3>
+      <p>
+        L'accès à une formation autorise uniquement l'utilisation
+        personnelle des contenus dans le cadre pédagogique prévu.
+        Il ne transfère pas la propriété des contenus à l'étudiant.
+      </p>
+
+      <h3>Utilisations non autorisées</h3>
+      <ul>
+        <li>La revente des supports.</li>
+        <li>La publication publique sans autorisation.</li>
+        <li>La reproduction commerciale des cours.</li>
+        <li>La présentation des contenus de l'Académie comme ses propres créations.</li>
+      </ul>
+
+      <h3>Travaux personnels</h3>
+      <p>
+        Les travaux originaux réalisés par les étudiants restent soumis
+        aux droits de leurs auteurs, sous réserve des droits éventuels
+        sur les éléments de l'Académie qui y seraient intégrés.
+      </p>
+    </div>
+  </details>
+
+  <div class="notice">
+    <strong>À compléter avant signature :</strong>
+    identité des parties, coordonnées officielles, dates, durée des
+    engagements, modalités de résiliation, juridiction applicable
+    et conditions précises de chaque prestation.
+  </div>
+
+  <div class="actions">
+    <button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+  </div>
+</main>
+
+<footer>
+  © Kenzo.Fx Academy — Tous droits réservés.
+  <br>
+  Formation et éducation financière.
+</footer>
+
+</body>
+</html>
