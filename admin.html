@@ -4,181 +4,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administration | KENZO.FX ACADEMY</title>
+<title>Administration | Kenzo.Fx Academy</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --gold: #d4af37;
-  --bg: #080a0e;
-  --panel: #121720;
-  --text: #edf2f7;
-  --muted: #8493a5;
-  --border: #293341;
+  --gold:#d4af37;
+  --bg:#080a0e;
+  --panel:#121720;
+  --text:#edf2f7;
+  --muted:#8493a5;
+  --border:#293341;
+  --green:#55d6a1;
+  --red:#ff7070;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  padding: 24px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;padding:25px;
 }
-header, main, footer { max-width: 1100px; margin: auto; }
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 20px;
+.container{max-width:1200px;margin:auto}
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;margin-bottom:25px;
 }
-.brand { color: var(--gold); font-weight: bold; letter-spacing: 2px; }
-a { color: var(--gold); text-decoration: none; }
-h1, h2 { color: var(--gold); }
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 22px;
-  margin: 20px 0;
+.brand{color:var(--gold);font-weight:bold;letter-spacing:2px}
+h1{font-size:27px;margin:8px 0}
+h2{font-size:19px;margin-top:0}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:22px;margin-bottom:20px;
 }
-input, select {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0 15px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: #080d14;
-  color: white;
+input,select,button{
+  width:100%;padding:12px;border-radius:7px;
+  border:1px solid var(--border);background:#0b1017;
+  color:var(--text);font-size:14px;
 }
-button {
-  padding: 12px 17px;
-  border: 0;
-  border-radius: 7px;
-  background: var(--gold);
-  color: #080a0e;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 4px;
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
+button{background:var(--gold);color:#080a0e;font-weight:bold;
+  border:0;cursor:pointer;margin-top:12px}
+button.secondary{background:#263140;color:var(--text)}
+button.danger{background:#642f36;color:white}
+button:disabled{opacity:.5;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.stat{background:#0b1017;border:1px solid var(--border);padding:17px;border-radius:9px}
+.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:8px}
+.muted{color:var(--muted);font-size:13px}
+.notice{padding:12px;border-radius:7px;margin:12px 0;background:#1c2733}
+.error{color:var(--red)}
+.success{color:var(--green)}
+.student,.enrollment{
+  border:1px solid var(--border);border-radius:9px;
+  padding:15px;margin-top:12px;background:#0b1017;
 }
-button.secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
-}
-table { width: 100%; border-collapse: collapse; min-width: 650px; }
-th, td {
-  padding: 12px 9px;
-  text-align: left;
-  border-bottom: 1px solid var(--border);
-}
-.muted { color: var(--muted); }
-.message { color: var(--gold); margin-top: 12px; }
-.hidden { display: none !important; }
-.table-wrap { overflow-x: auto; }
-footer { text-align: center; color: var(--muted); margin: 40px auto 10px; }
+.student{cursor:pointer}
+.student:hover{border-color:var(--gold)}
+.student.selected{border-color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.row select{max-width:210px}
+.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:#263140}
+.tag.approved{color:var(--green)}
+.tag.pending{color:#f4ce66}
+.tag.rejected{color:var(--red)}
+.hidden{display:none!important}
+#studentList{max-height:500px;overflow:auto}
+.small{font-size:12px;color:var(--muted);word-break:break-word}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+@media(max-width:600px){body{padding:14px}.panel{padding:16px}}
 </style>
 </head>
 <body>
+<div class="container">
 
 <header>
-  <div class="brand">KENZO.FX ACADEMY</div>
-  <a href="index.html">← Retour au site</a>
+  <div>
+    <div class="brand">KENZO.FX ACADEMY</div>
+    <h1>Tableau de bord administrateur</h1>
+    <div class="muted">Gestion des étudiants et des inscriptions</div>
+  </div>
+  <div>
+    <a href="index.html" style="color:var(--gold)">Retour au site</a>
+    <button id="logoutBtn" class="secondary hidden">Se déconnecter</button>
+  </div>
 </header>
 
-<main>
-  <section id="loginSection" class="card">
-    <h1>Administration</h1>
-    <p class="muted">Connexion réservée à l'administration.</p>
+<div id="message" class="notice hidden"></div>
 
-    <form id="loginForm">
-      <label for="email">Email</label>
-      <input id="email" type="email" required>
+<section id="loginPanel" class="panel">
+  <h2>Connexion administrateur</h2>
+  <label for="email">Adresse email</label>
+  <input id="email" type="email" autocomplete="username" placeholder="Votre email">
+  <label for="password">Mot de passe</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+  <button id="loginBtn">Se connecter</button>
+</section>
 
-      <label for="password">Mot de passe</label>
-      <input id="password" type="password" required>
+<main id="adminPanel" class="hidden">
 
-      <button type="submit">Se connecter</button>
+  <section class="grid">
+    <div class="stat">
+      <span class="muted">Nombre d'étudiants</span>
+      <strong id="studentCount">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">Inscriptions en attente</span>
+      <strong id="pendingCount">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">Inscriptions validées</span>
+      <strong id="approvedCount">0</strong>
+    </div>
+    <div class="stat">
+      <span class="muted">Inscriptions refusées</span>
+      <strong id="rejectedCount">0</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Liste des étudiants</h2>
+    <label for="searchStudent">Rechercher par nom ou email</label>
+    <input id="searchStudent" type="search" placeholder="Saisir un nom ou une adresse email">
+    <div id="studentList" class="muted">Chargement des étudiants...</div>
+  </section>
+
+  <section id="profilePanel" class="panel hidden">
+    <h2>Profil de l'étudiant</h2>
+    <div id="profileDetails"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Attribuer une formation</h2>
+    <form id="enrollmentForm">
+      <label for="studentSelect">Étudiant</label>
+      <select id="studentSelect" required>
+        <option value="">Sélectionner un étudiant</option>
+      </select>
+
+      <label for="courseName">Formation ou service</label>
+      <select id="courseName" required>
+        <option value="">Choisir une formation</option>
+        <option value="Formation complète de trading">Formation complète de trading — 80 000 FCFA</option>
+        <option value="Signaux mensuels">Signaux mensuels — 30 000 FCFA</option>
+      </select>
+
+      <label for="initialStatus">Statut initial</label>
+      <select id="initialStatus">
+        <option value="pending">En attente</option>
+        <option value="approved">Validé</option>
+        <option value="rejected">Refusé</option>
+      </select>
+
+      <button type="submit">Enregistrer l'inscription</button>
     </form>
-    <div id="loginMessage" class="message"></div>
   </section>
 
-  <section id="adminPanel" class="hidden">
-    <h1>Tableau de bord administrateur</h1>
-    <p>Gestion des étudiants et des inscriptions.</p>
-
-    <div class="card">
-      <h2>Liste des étudiants</h2>
-      <p class="muted">Comptes enregistrés sur la plateforme.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nom</th>
-              <th>Email</th>
-              <th>Rôle</th>
-            </tr>
-          </thead>
-          <tbody id="studentsRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Ajouter une inscription</h2>
-      <form id="enrollmentForm">
-        <label for="studentSelect">Étudiant</label>
-        <select id="studentSelect" required>
-          <option value="">Chargement des étudiants...</option>
-        </select>
-
-        <label for="courseSelect">Formation ou service</label>
-        <select id="courseSelect" required>
-          <option value="">Choisir une formation</option>
-          <option value="Formation complète">Formation complète — 80 000 FCFA</option>
-          <option value="Signaux mensuels">Signaux mensuels — 30 000 FCFA</option>
-        </select>
-
-        <label for="statusSelect">Statut initial</label>
-        <select id="statusSelect">
-          <option value="pending">En attente</option>
-          <option value="approved">Validée</option>
-          <option value="rejected">Refusée</option>
-        </select>
-
-        <button type="submit">Ajouter l'inscription</button>
-      </form>
-      <div id="addMessage" class="message"></div>
-    </div>
-
-    <div class="card">
+  <section class="panel">
+    <div class="row">
       <h2>Gestion des inscriptions</h2>
-      <p class="muted">Valider ou refuser les inscriptions.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Étudiant</th>
-              <th>Email</th>
-              <th>Formation</th>
-              <th>Statut</th>
-              <th>Date</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="enrollmentsRows"></tbody>
-        </table>
-      </div>
-      <div id="managementMessage" class="message"></div>
+      <button id="refreshBtn" class="secondary" style="width:auto">Actualiser</button>
     </div>
-
-    <button id="refreshButton" class="secondary">Actualiser</button>
-    <button id="logoutButton">Se déconnecter</button>
+    <div id="enrollmentList">Chargement des inscriptions...</div>
   </section>
-</main>
 
-<footer>© 2026 KENZO.FX ACADEMY — Administration</footer>
+</main>
+</div>
 
 <script>
 const SUPABASE_URL = "https://xjsofddxmjvkziejkgrl.supabase.co";
@@ -186,19 +174,27 @@ const SUPABASE_KEY = "sb_publishable_9U6A7OqFsUHPEVfdcJBHpg_tqi2RT-a";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const loginSection = document.getElementById("loginSection");
-const adminPanel = document.getElementById("adminPanel");
-
 let students = [];
+let enrollments = [];
+let selectedStudentId = null;
 
-function message(id, value) {
-  document.getElementById(id).textContent = value;
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function addCell(row, value) {
-  const cell = document.createElement("td");
-  cell.textContent = value || "";
-  row.appendChild(cell);
+function showMessage(message, type = "") {
+  const box = $("message");
+  box.textContent = message;
+  box.className = "notice";
+  if (type) box.classList.add(type);
 }
 
 function statusLabel(status) {
@@ -207,225 +203,277 @@ function statusLabel(status) {
   return "En attente";
 }
 
-async function verifyAdmin(user) {
-  const { data, error } = await db
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  if (error || !data || data.role !== "admin") {
-    await db.auth.signOut();
-    loginSection.classList.remove("hidden");
-    adminPanel.classList.add("hidden");
-    message("loginMessage", "Accès refusé : ce compte n'est pas administrateur.");
-    return;
-  }
-
-  loginSection.classList.add("hidden");
-  adminPanel.classList.remove("hidden");
-  await loadAdminData();
+function formatDate(date) {
+  if (!date) return "Date inconnue";
+  return new Date(date).toLocaleDateString("fr-FR");
 }
 
-async function loadAdminData() {
-  message("managementMessage", "Chargement des données...");
+async function checkAdmin() {
+  const { data: { user }, error } = await db.auth.getUser();
 
-  const { data: profiles, error: profileError } = await db
+  if (error || !user) {
+    $("loginPanel").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+    $("logoutBtn").classList.add("hidden");
+    return false;
+  }
+
+  const { data: profile, error: profileError } = await db
     .from("profiles")
-    .select("id,full_name,email,role")
-    .order("created_at", { ascending: false });
+    .select("id, full_name, email, role")
+    .eq("id", user.id)
+    .single();
 
-  if (profileError) {
-    message("managementMessage", "Erreur étudiants : " + profileError.message);
+  if (profileError || !profile || profile.role !== "admin") {
+    await db.auth.signOut();
+    showMessage("Accès refusé : ce compte n'est pas administrateur.", "error");
+    $("loginPanel").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+    return false;
+  }
+
+  $("loginPanel").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+
+  await loadData();
+  return true;
+}
+
+async function loadData() {
+  showMessage("Actualisation des données...");
+
+  const [profilesResult, enrollmentsResult] = await Promise.all([
+    db.from("profiles")
+      .select("id, full_name, email, role")
+      .order("created_at", { ascending:false }),
+
+    db.from("enrollments")
+      .select("id, student_id, course_name, status, created_at")
+      .order("created_at", { ascending:false })
+  ]);
+
+  if (profilesResult.error) {
+    showMessage("Erreur lors du chargement des étudiants : " + profilesResult.error.message, "error");
     return;
   }
 
-  const { data: enrollments, error: enrollmentError } = await db
-    .from("enrollments")
-    .select("id,student_id,course_name,status,created_at")
-    .order("created_at", { ascending: false });
-
-  if (enrollmentError) {
-    message("managementMessage", "Erreur inscriptions : " + enrollmentError.message);
+  if (enrollmentsResult.error) {
+    showMessage("Erreur lors du chargement des inscriptions : " + enrollmentsResult.error.message, "error");
     return;
   }
 
-  students = profiles || [];
+  students = profilesResult.data || [];
+  enrollments = enrollmentsResult.data || [];
 
-  // Afficher les étudiants
-  const studentsRows = document.getElementById("studentsRows");
-  studentsRows.replaceChildren();
+  renderStudents();
+  renderStudentSelect();
+  renderEnrollments();
+  renderStats();
 
-  if (students.length === 0) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.colSpan = 3;
-    cell.textContent = "Aucun étudiant enregistré.";
-    row.appendChild(cell);
-    studentsRows.appendChild(row);
-  }
+  if (selectedStudentId) renderProfile(selectedStudentId);
 
-  students.forEach(student => {
-    const row = document.createElement("tr");
-    addCell(row, student.full_name || "Nom non renseigné");
-    addCell(row, student.email || "Email non disponible");
-    addCell(row, student.role === "admin" ? "Administrateur" : "Étudiant");
-    studentsRows.appendChild(row);
+  showMessage("Données actualisées.", "success");
+}
+
+function renderStats() {
+  $("studentCount").textContent = students.filter(s => s.role === "student").length;
+  $("pendingCount").textContent = enrollments.filter(e => e.status === "pending").length;
+  $("approvedCount").textContent = enrollments.filter(e => e.status === "approved").length;
+  $("rejectedCount").textContent = enrollments.filter(e => e.status === "rejected").length;
+}
+
+function renderStudents() {
+  const search = $("searchStudent").value.trim().toLowerCase();
+
+  const filtered = students.filter(student => {
+    if (student.role !== "student") return false;
+    const name = (student.full_name || "").toLowerCase();
+    const email = (student.email || "").toLowerCase();
+    return name.includes(search) || email.includes(search);
   });
 
-  // Remplir la liste des étudiants
-  const studentSelect = document.getElementById("studentSelect");
-  studentSelect.replaceChildren();
+  if (!filtered.length) {
+    $("studentList").innerHTML = '<p class="muted">Aucun étudiant trouvé.</p>';
+    return;
+  }
 
-  const placeholder = document.createElement("option");
-  placeholder.value = "";
-  placeholder.textContent = "Choisir un étudiant";
-  studentSelect.appendChild(placeholder);
+  $("studentList").innerHTML = filtered.map(student => `
+    <div class="student ${selectedStudentId === student.id ? "selected" : ""}"
+         data-student-id="${escapeHTML(student.id)}">
+      <strong>${escapeHTML(student.full_name || "Nom non renseigné")}</strong>
+      <div class="muted">${escapeHTML(student.email || "Email non renseigné")}</div>
+      <div class="small">Rôle : ${escapeHTML(student.role)}</div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll("[data-student-id]").forEach(element => {
+    element.addEventListener("click", () => {
+      renderProfile(element.dataset.studentId);
+      renderStudents();
+    });
+  });
+}
+
+function renderStudentSelect() {
+  const select = $("studentSelect");
+  const previousValue = select.value;
+
+  select.innerHTML = '<option value="">Sélectionner un étudiant</option>';
 
   students.filter(s => s.role === "student").forEach(student => {
     const option = document.createElement("option");
     option.value = student.id;
-    option.textContent =
-      (student.full_name || "Étudiant") + " — " +
-      (student.email || "Email non disponible");
-    studentSelect.appendChild(option);
+    option.textContent = `${student.full_name || "Nom non renseigné"} — ${student.email || "Email inconnu"}`;
+    select.appendChild(option);
   });
 
-  // Afficher les inscriptions
-  const enrollmentRows = document.getElementById("enrollmentsRows");
-  enrollmentRows.replaceChildren();
-
-  if (!enrollments || enrollments.length === 0) {
-    const row = document.createElement("tr");
-    const cell = document.createElement("td");
-    cell.colSpan = 6;
-    cell.textContent = "Aucune inscription enregistrée.";
-    row.appendChild(cell);
-    enrollmentRows.appendChild(row);
+  if (students.some(s => s.id === previousValue && s.role === "student")) {
+    select.value = previousValue;
   }
-
-  (enrollments || []).forEach(enrollment => {
-    const row = document.createElement("tr");
-    const student = students.find(s => s.id === enrollment.student_id);
-
-    addCell(row, student?.full_name || "Étudiant");
-    addCell(row, student?.email || "Email non disponible");
-    addCell(row, enrollment.course_name);
-    addCell(row, statusLabel(enrollment.status));
-    addCell(row, new Date(enrollment.created_at).toLocaleDateString("fr-FR"));
-
-    const actionCell = document.createElement("td");
-    const select = document.createElement("select");
-
-    [
-      ["pending", "En attente"],
-      ["approved", "Valider"],
-      ["rejected", "Refuser"]
-    ].forEach(([value, label]) => {
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = label;
-      select.appendChild(option);
-    });
-
-    select.value = enrollment.status;
-
-    const save = document.createElement("button");
-    save.textContent = "Enregistrer";
-    save.addEventListener("click", () => {
-      updateStatus(enrollment.id, select.value);
-    });
-
-    actionCell.append(select, save);
-    row.appendChild(actionCell);
-    enrollmentRows.appendChild(row);
-  });
-
-  message("managementMessage", "Données actualisées.");
 }
 
-async function updateStatus(id, status) {
-  message("managementMessage", "Mise à jour...");
+function renderProfile(studentId) {
+  const student = students.find(s => s.id === studentId);
+  if (!student) return;
+
+  selectedStudentId = studentId;
+  const history = enrollments.filter(e => e.student_id === studentId);
+
+  $("profilePanel").classList.remove("hidden");
+
+  $("profileDetails").innerHTML = `
+    <p><strong>Nom :</strong> ${escapeHTML(student.full_name || "Non renseigné")}</p>
+    <p><strong>Email :</strong> ${escapeHTML(student.email || "Non renseigné")}</p>
+    <p><strong>Rôle :</strong> ${escapeHTML(student.role)}</p>
+    <hr>
+    <h3>Historique des inscriptions</h3>
+    ${history.length ? history.map(e => `
+      <div class="enrollment">
+        <strong>${escapeHTML(e.course_name)}</strong>
+        <p class="muted">Date : ${formatDate(e.created_at)}</p>
+        <span class="tag ${escapeHTML(e.status)}">${statusLabel(e.status)}</span>
+      </div>
+    `).join("") : '<p class="muted">Aucune inscription enregistrée pour cet étudiant.</p>'}
+  `;
+}
+
+function renderEnrollments() {
+  if (!enrollments.length) {
+    $("enrollmentList").innerHTML = '<p class="muted">Aucune inscription enregistrée.</p>';
+    return;
+  }
+
+  $("enrollmentList").innerHTML = enrollments.map(enrollment => {
+    const student = students.find(s => s.id === enrollment.student_id);
+    const studentName = student?.full_name || "Étudiant inconnu";
+    const studentEmail = student?.email || "Email non renseigné";
+
+    return `
+      <div class="enrollment">
+        <div class="row">
+          <div>
+            <strong>${escapeHTML(enrollment.course_name)}</strong>
+            <p class="muted">${escapeHTML(studentName)} — ${escapeHTML(studentEmail)}</p>
+            <p class="small">Créée le ${formatDate(enrollment.created_at)}</p>
+          </div>
+          <span class="tag ${escapeHTML(enrollment.status)}">${statusLabel(enrollment.status)}</span>
+        </div>
+
+        <label>Modifier le statut</label>
+        <div class="row">
+          <select id="status-${escapeHTML(enrollment.id)}">
+            <option value="pending" ${enrollment.status === "pending" ? "selected" : ""}>En attente</option>
+            <option value="approved" ${enrollment.status === "approved" ? "selected" : ""}>Validée</option>
+            <option value="rejected" ${enrollment.status === "rejected" ? "selected" : ""}>Refusée</option>
+          </select>
+          <button type="button" class="save-status secondary"
+            data-enrollment-id="${escapeHTML(enrollment.id)}"
+            style="width:auto">Enregistrer</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.querySelectorAll(".save-status").forEach(button => {
+    button.addEventListener("click", () => updateStatus(button.dataset.enrollmentId));
+  });
+}
+
+async function updateStatus(enrollmentId) {
+  const select = $("status-" + enrollmentId);
+  const newStatus = select.value;
 
   const { error } = await db
     .from("enrollments")
-    .update({ status })
-    .eq("id", id);
+    .update({ status:newStatus })
+    .eq("id", enrollmentId);
 
   if (error) {
-    message("managementMessage", "Erreur : " + error.message);
+    showMessage("Impossible de modifier le statut : " + error.message, "error");
     return;
   }
 
-  message("managementMessage", "Statut mis à jour.");
-  await loadAdminData();
+  showMessage("Statut de l'inscription mis à jour.", "success");
+  await loadData();
 }
 
-document.getElementById("loginForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  message("loginMessage", "Connexion en cours...");
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const password = $("password").value;
 
-  const email = document.getElementById("email").value;
-  const password = document.getElementById("password").value;
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message("loginMessage", "Connexion impossible : " + error.message);
+  if (!email || !password) {
+    showMessage("Saisis ton email et ton mot de passe.", "error");
     return;
   }
 
-  await verifyAdmin(data.user);
+  const { error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    showMessage("Connexion impossible : " + error.message, "error");
+    return;
+  }
+
+  await checkAdmin();
 });
 
-document.getElementById("enrollmentForm").addEventListener("submit", async event => {
+$("logoutBtn").addEventListener("click", async () => {
+  await db.auth.signOut();
+  location.reload();
+});
+
+$("searchStudent").addEventListener("input", renderStudents);
+$("refreshBtn").addEventListener("click", loadData);
+
+$("enrollmentForm").addEventListener("submit", async event => {
   event.preventDefault();
-  message("addMessage", "Enregistrement en cours...");
 
-  const studentId = document.getElementById("studentSelect").value;
-  const course = document.getElementById("courseSelect").value;
-  const status = document.getElementById("statusSelect").value;
+  const studentId = $("studentSelect").value;
+  const courseName = $("courseName").value;
+  const status = $("initialStatus").value;
 
-  if (!studentId || !course) {
-    message("addMessage", "Choisis un étudiant et une formation.");
+  if (!studentId || !courseName) {
+    showMessage("Sélectionne un étudiant et une formation.", "error");
     return;
   }
 
   const { error } = await db.from("enrollments").insert({
-    student_id: studentId,
-    course_name: course,
-    status: status
+    student_id:studentId,
+    course_name:courseName,
+    status:status
   });
 
   if (error) {
-    message("addMessage", "Erreur : " + error.message);
+    showMessage("Erreur lors de l'inscription : " + error.message, "error");
     return;
   }
 
-  message("addMessage", "Inscription ajoutée avec succès.");
-  document.getElementById("enrollmentForm").reset();
-  await loadAdminData();
+  $("enrollmentForm").reset();
+  showMessage("Inscription enregistrée avec succès.", "success");
+  await loadData();
 });
 
-document.getElementById("refreshButton").addEventListener("click", loadAdminData);
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  await db.auth.signOut();
-  adminPanel.classList.add("hidden");
-  loginSection.classList.remove("hidden");
-  message("loginMessage", "Vous êtes déconnecté.");
-});
-
-(async () => {
-  const { data } = await db.auth.getSession();
-
-  if (data.session?.user) {
-    await verifyAdmin(data.session.user);
-  }
-})();
+checkAdmin();
 </script>
 </body>
 </html>
