@@ -3,301 +3,392 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Espace Étudiant | Kenzo.Fx Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace étudiant | KENZO.FX ACADEMY</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --gold:#d4af37; --black:#080a0e; --panel:#121720;
-  --text:#edf2f7; --muted:#8493a5; --border:#293341;
+  --gold: #d4af37;
+  --bg: #080a0e;
+  --panel: #121720;
+  --text: #edf2f7;
+  --muted: #8493a5;
+  --border: #293341;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--black);color:var(--text);font-family:Arial,sans-serif}
-header{padding:22px 6%;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.logo{color:var(--gold);font-weight:bold;font-size:21px}
-header a,.link{color:var(--gold);text-decoration:none}
-main{max-width:1100px;margin:35px auto;padding:0 20px}
-h1{font-size:27px;margin-bottom:8px}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:25px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:22px}
-.card h3{margin-top:0;color:var(--gold)}
-.value{font-size:17px;overflow-wrap:anywhere}
-button{background:var(--gold);color:#080a0e;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-input{width:100%;padding:13px;background:#080d14;color:white;border:1px solid var(--border);border-radius:7px;margin:8px 0 15px}
-label{display:block;font-size:13px;color:#cbd5e1}
-.auth{max-width:440px;margin:55px auto;background:var(--panel);padding:28px;border:1px solid var(--border);border-radius:13px}
-.auth h2{text-align:center}
-.auth a{color:var(--gold)}
-.hidden{display:none!important}
-.message{padding:12px;margin-top:15px;border-radius:7px;display:none;overflow-wrap:anywhere}
-.success{display:block;background:#123326;color:#8ce0b4}
-.error{display:block;background:#3b1c20;color:#ffaaaa}
-table{width:100%;border-collapse:collapse;margin-top:15px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:14px}
-.status{color:var(--gold);font-weight:bold}
-footer{text-align:center;color:var(--muted);padding:30px}
-@media(max-width:600px){header{padding:18px}main{margin-top:25px}th,td{padding:9px;font-size:12px}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  max-width: 1050px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+}
+.brand { color: var(--gold); font-weight: bold; letter-spacing: 2px; }
+a { color: var(--gold); text-decoration: none; }
+main { max-width: 1050px; margin: 35px auto; }
+h1 { color: var(--gold); }
+h2 { font-size: 19px; }
+p { color: var(--muted); line-height: 1.6; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin: 18px 0;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #080d14;
+  color: white;
+}
+button {
+  background: var(--gold);
+  color: #080a0e;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+}
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.hidden { display: none !important; }
+.status { color: var(--gold); font-weight: bold; }
+table { width: 100%; border-collapse: collapse; }
+td, th {
+  text-align: left;
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+footer {
+  max-width: 1050px;
+  margin: 45px auto 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.message { margin-top: 12px; color: var(--gold); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">KENZO.FX ACADEMY</div>
-  <a href="index.html">Retour au site</a>
+  <div class="brand">KENZO.FX ACADEMY</div>
+  <a href="index.html">← Retour au site principal</a>
 </header>
 
-<section id="authSection" class="auth">
-  <div id="loginForm">
+<main>
+  <section id="authSection" class="card">
+    <h1>Espace étudiant</h1>
+    <p>Connectez-vous pour accéder à votre espace personnel.</p>
+
     <h2>Connexion étudiant</h2>
-    <label>Email</label>
-    <input id="loginEmail" type="email" placeholder="Votre adresse email">
-    <label>Mot de passe</label>
-    <input id="loginPassword" type="password" placeholder="Votre mot de passe">
-    <button id="loginButton" onclick="login()">Se connecter</button>
-    <p><a href="#" onclick="showForm('registerForm');return false">Créer un compte</a></p>
-    <p><a href="#" onclick="showForm('forgotForm');return false">Mot de passe oublié ?</a></p>
-  </div>
+    <form id="loginForm">
+      <label for="loginEmail">Adresse email</label>
+      <input id="loginEmail" type="email" required placeholder="Votre email">
 
-  <div id="registerForm" class="hidden">
-    <h2>Créer un compte</h2>
-    <label>Nom complet</label>
-    <input id="registerName" type="text" placeholder="Votre nom complet">
-    <label>Email</label>
-    <input id="registerEmail" type="email" placeholder="Votre adresse email">
-    <label>Mot de passe</label>
-    <input id="registerPassword" type="password" placeholder="Minimum 8 caractères">
-    <button onclick="register()">Créer mon compte</button>
-    <p><a href="#" onclick="showForm('loginForm');return false">Retour à la connexion</a></p>
-  </div>
+      <label for="loginPassword">Mot de passe</label>
+      <input id="loginPassword" type="password" required placeholder="Votre mot de passe">
 
-  <div id="forgotForm" class="hidden">
-    <h2>Mot de passe oublié</h2>
-    <label>Adresse email</label>
-    <input id="forgotEmail" type="email" placeholder="Votre adresse email">
-    <button onclick="forgotPassword()">Envoyer le lien</button>
-    <p><a href="#" onclick="showForm('loginForm');return false">Retour</a></p>
-  </div>
+      <button type="submit">Se connecter</button>
+    </form>
 
-  <div id="updatePasswordForm" class="hidden">
-    <h2>Nouveau mot de passe</h2>
-    <label>Nouveau mot de passe</label>
-    <input id="newPassword" type="password" placeholder="Minimum 8 caractères">
-    <button onclick="updatePassword()">Enregistrer</button>
-  </div>
+    <button class="secondary" id="showSignup">Créer un compte</button>
+    <button class="secondary" id="forgotPassword">Mot de passe oublié ?</button>
 
-  <div id="message" class="message" role="status" aria-live="polite"></div>
-</section>
+    <div id="signupArea" class="hidden">
+      <hr>
+      <h2>Créer un compte étudiant</h2>
+      <form id="signupForm">
+        <label for="fullName">Nom complet</label>
+        <input id="fullName" type="text" required placeholder="Votre nom complet">
 
-<main id="dashboard" class="hidden">
-  <h1>Mon tableau de bord</h1>
-  <p class="muted">Bienvenue dans votre espace étudiant Kenzo.Fx Academy.</p>
+        <label for="signupEmail">Adresse email</label>
+        <input id="signupEmail" type="email" required placeholder="Votre email">
 
-  <div class="grid">
-    <div class="card">
-      <h3>Mon profil</h3>
-      <p class="muted">Nom complet</p>
-      <p class="value" id="studentName">Chargement...</p>
-      <p class="muted">Adresse email</p>
-      <p class="value" id="studentEmail">Chargement...</p>
+        <label for="signupPassword">Mot de passe</label>
+        <input id="signupPassword" type="password" minlength="8" required placeholder="8 caractères minimum">
+
+        <button type="submit">Créer mon compte</button>
+      </form>
+    </div>
+    <div id="authMessage" class="message" role="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <h1>Bienvenue dans votre espace</h1>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Mon profil</h2>
+        <p>Nom : <strong id="studentName">—</strong></p>
+        <p>Email : <strong id="studentEmail">—</strong></p>
+        <p>Statut : <span class="status">Compte connecté</span></p>
+      </div>
+
+      <div class="card">
+        <h2>Mes inscriptions</h2>
+        <p id="enrollmentSummary">Chargement des inscriptions...</p>
+      </div>
     </div>
 
     <div class="card">
-      <h3>Mon inscription</h3>
-      <p class="muted">Statut actuel</p>
-      <p class="value status" id="enrollmentStatus">Chargement...</p>
-      <p class="muted" id="enrollmentInfo"></p>
+      <h2>Mes formations</h2>
+      <p>Les formations sont accessibles après validation de votre inscription par l'administration.</p>
+      <p>Formation complète : <strong>80 000 FCFA</strong></p>
+      <p>Signaux mensuels : <strong>30 000 FCFA</strong></p>
+      <p>Pour toute inscription, contactez-nous sur WhatsApp.</p>
+      <a href="https://wa.me/237681350696" target="_blank" rel="noopener">Contacter l'administration</a>
     </div>
 
     <div class="card">
-      <h3>Mes formations</h3>
-      <p id="courseInfo">Chargement...</p>
+      <h2>Historique de mes inscriptions</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Formation</th>
+              <th>Statut</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="enrollmentRows">
+            <tr><td colspan="3">Chargement...</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Mes documents</h3>
-      <p>Consultez les documents officiels de l'académie.</p>
-      <a class="link" href="documents.html">Consulter les documents</a>
+    <div class="grid">
+      <div class="card">
+        <h2>Documents officiels</h2>
+        <p>Consultez les documents de l'académie.</p>
+        <a href="documents.html">Consulter les documents</a>
+      </div>
+      <div class="card">
+        <h2>Mes certificats</h2>
+        <p>Les certificats seront affichés ici lorsqu'ils seront disponibles.</p>
+      </div>
     </div>
 
-    <div class="card">
-      <h3>Mes certificats</h3>
-      <p class="muted">Aucun certificat disponible pour le moment.</p>
-    </div>
-  </div>
+    <button id="logoutButton">Se déconnecter</button>
+    <div id="dashboardMessage" class="message" role="status"></div>
+  </section>
 
-  <div class="card" style="margin-top:22px">
-    <h3>Historique de mes inscriptions</h3>
-    <div id="enrollmentList" class="muted">Chargement...</div>
-  </div>
-
-  <p style="margin-top:25px">
-    <button onclick="logout()">Se déconnecter</button>
-  </p>
-  <div id="dashboardMessage" class="message"></div>
+  <section id="passwordSection" class="card hidden">
+    <h2>Modifier mon mot de passe</h2>
+    <form id="passwordForm">
+      <label for="newPassword">Nouveau mot de passe</label>
+      <input id="newPassword" type="password" minlength="8" required>
+      <button type="submit">Enregistrer le nouveau mot de passe</button>
+    </form>
+    <div id="passwordMessage" class="message" role="status"></div>
+  </section>
 </main>
 
-<footer>© 2026 Kenzo.Fx Academy — Tous droits réservés.</footer>
+<footer>© 2026 KENZO.FX ACADEMY — Tous droits réservés.</footer>
 
 <script>
 const SUPABASE_URL = "https://xjsofddxmjvkziejkgrl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_9U6A7OqFsUHPEVfdcJBHpg_tqi2RT-a";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const redirectURL = window.location.origin + window.location.pathname;
 
-function showMessage(text,type="success",target="message"){
-  const box=document.getElementById(target);
-  box.textContent=text;
-  box.className="message "+type;
+const authSection = document.getElementById("authSection");
+const dashboard = document.getElementById("dashboard");
+const passwordSection = document.getElementById("passwordSection");
+
+function showMessage(id, message) {
+  document.getElementById(id).textContent = message;
 }
 
-function showForm(id){
-  ["loginForm","registerForm","forgotForm","updatePasswordForm"].forEach(x=>{
-    document.getElementById(x).classList.add("hidden");
-  });
-  document.getElementById(id).classList.remove("hidden");
-  document.getElementById("message").className="message";
+function showDashboard(user) {
+  authSection.classList.add("hidden");
+  passwordSection.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("studentEmail").textContent = user.email || "";
+  loadStudentData(user);
 }
 
-async function register(){
-  const name=document.getElementById("registerName").value.trim();
-  const email=document.getElementById("registerEmail").value.trim();
-  const password=document.getElementById("registerPassword").value;
-  if(!name||!email||password.length<8)
-    return showMessage("Vérifiez les champs. Le mot de passe doit contenir au moins 8 caractères.","error");
-
-  const {data,error}=await db.auth.signUp({
-    email,password,
-    options:{data:{full_name:name},emailRedirectTo:redirectURL}
-  });
-  if(error)return showMessage(error.message,"error");
-  showMessage(data.session ? "Compte créé." : "Compte créé. Consultez votre email pour confirmer votre adresse.");
+function showLogin() {
+  dashboard.classList.add("hidden");
+  passwordSection.classList.add("hidden");
+  authSection.classList.remove("hidden");
 }
 
-async function login(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-  const button=document.getElementById("loginButton");
-  if(!email||!password)return showMessage("Saisissez votre email et votre mot de passe.","error");
-  button.disabled=true;
-  const {error}=await db.auth.signInWithPassword({email,password});
-  button.disabled=false;
-  if(error)showMessage(error.message,"error");
-}
+async function loadStudentData(user) {
+  const { data: profile } = await db
+    .from("profiles")
+    .select("full_name")
+    .eq("id", user.id)
+    .maybeSingle();
 
-async function forgotPassword(){
-  const email=document.getElementById("forgotEmail").value.trim();
-  if(!email)return showMessage("Saisissez votre adresse email.","error");
-  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectURL});
-  if(error)return showMessage(error.message,"error");
-  showMessage("Si un compte correspond à cette adresse, un email de réinitialisation sera envoyé.");
-}
+  document.getElementById("studentName").textContent =
+    profile?.full_name || "Étudiant";
 
-async function updatePassword(){
-  const password=document.getElementById("newPassword").value;
-  if(password.length<8)return showMessage("Minimum 8 caractères.","error");
-  const {error}=await db.auth.updateUser({password});
-  if(error)return showMessage(error.message,"error");
-  showMessage("Mot de passe modifié. Vous pouvez vous connecter.");
-  showForm("loginForm");
-}
+  const { data, error } = await db
+    .from("enrollments")
+    .select("course_name,status,created_at")
+    .eq("student_id", user.id)
+    .order("created_at", { ascending: false });
 
-async function logout(){
-  const {error}=await db.auth.signOut();
-  if(error)showMessage(error.message,"error","dashboardMessage");
-}
+  const rows = document.getElementById("enrollmentRows");
+  rows.innerHTML = "";
 
-function showDashboard(session){
-  document.getElementById("authSection").classList.toggle("hidden",!!session);
-  document.getElementById("dashboard").classList.toggle("hidden",!session);
-  if(session)loadDashboard(session.user);
-}
-
-async function loadDashboard(user){
-  document.getElementById("studentEmail").textContent=user.email||"Non renseigné";
-  document.getElementById("studentName").textContent="Chargement...";
-  document.getElementById("enrollmentStatus").textContent="Chargement...";
-  document.getElementById("enrollmentList").textContent="Chargement...";
-
-  const [profileResult,enrollmentResult]=await Promise.all([
-    db.from("profiles").select("full_name").eq("id",user.id).maybeSingle(),
-    db.from("enrollments").select("id,course_name,status,created_at")
-      .eq("student_id",user.id).order("created_at",{ascending:false})
-  ]);
-
-  if(profileResult.error){
-    document.getElementById("studentName").textContent="Profil indisponible";
-  }else{
-    document.getElementById("studentName").textContent=
-      profileResult.data?.full_name || user.user_metadata?.full_name || "Nom non renseigné";
-  }
-
-  if(enrollmentResult.error){
-    document.getElementById("enrollmentStatus").textContent="Indisponible";
-    document.getElementById("enrollmentList").textContent="Impossible de charger les inscriptions.";
+  if (error) {
+    rows.innerHTML = "<tr><td colspan='3'>Impossible de charger les inscriptions.</td></tr>";
+    showMessage("enrollmentSummary", "Erreur de chargement.");
     return;
   }
 
-  const enrollments=enrollmentResult.data||[];
-  if(enrollments.length===0){
-    document.getElementById("enrollmentStatus").textContent="Aucune inscription";
-    document.getElementById("enrollmentInfo").textContent="Contactez l'académie pour demander une inscription.";
-    document.getElementById("courseInfo").textContent="Aucune formation attribuée pour le moment.";
-    document.getElementById("enrollmentList").textContent="Aucune inscription enregistrée.";
+  if (!data || data.length === 0) {
+    rows.innerHTML = "<tr><td colspan='3'>Aucune inscription pour le moment.</td></tr>";
+    showMessage("enrollmentSummary", "Aucune inscription enregistrée.");
     return;
   }
 
-  const labels={pending:"En attente",approved:"Validée",rejected:"Refusée"};
-  const latest=enrollments[0];
-  document.getElementById("enrollmentStatus").textContent=labels[latest.status]||latest.status;
-  document.getElementById("enrollmentInfo").textContent="Statut de votre dernière inscription.";
-  document.getElementById("courseInfo").textContent=enrollments.map(e=>e.course_name).join(", ");
+  showMessage("enrollmentSummary", data.length + " inscription(s) enregistrée(s).");
 
-  const table=document.createElement("table");
-  const thead=document.createElement("thead");
-  const header=document.createElement("tr");
-  ["Formation","Statut","Date"].forEach(label=>{
-    const th=document.createElement("th");
-    th.textContent=label;
-    header.appendChild(th);
-  });
-  thead.appendChild(header);
-  table.appendChild(thead);
+  data.forEach(item => {
+    const tr = document.createElement("tr");
+    const course = document.createElement("td");
+    const status = document.createElement("td");
+    const date = document.createElement("td");
 
-  const tbody=document.createElement("tbody");
-  enrollments.forEach(e=>{
-    const tr=document.createElement("tr");
-    const values=[
-      e.course_name,
-      labels[e.status]||e.status,
-      new Date(e.created_at).toLocaleDateString("fr-FR")
-    ];
-    values.forEach(value=>{
-      const td=document.createElement("td");
-      td.textContent=value;
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
+    course.textContent = item.course_name;
+    status.textContent =
+      item.status === "approved" ? "Validée" :
+      item.status === "rejected" ? "Refusée" : "En attente";
+
+    date.textContent = new Date(item.created_at).toLocaleDateString("fr-FR");
+
+    tr.append(course, status, date);
+    rows.appendChild(tr);
   });
-  table.appendChild(tbody);
-  document.getElementById("enrollmentList").replaceChildren(table);
 }
 
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="PASSWORD_RECOVERY"){
-    showDashboard(null);
-    showForm("updatePasswordForm");
-  }else{
-    showDashboard(session);
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  showMessage("authMessage", "Connexion en cours...");
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    showMessage("authMessage", error.message);
+    return;
+  }
+
+  showDashboard(data.user);
+});
+
+document.getElementById("showSignup").addEventListener("click", () => {
+  document.getElementById("signupArea").classList.toggle("hidden");
+});
+
+document.getElementById("signupForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  showMessage("authMessage", "Création du compte...");
+
+  const fullName = document.getElementById("fullName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: fullName },
+      emailRedirectTo: "https://kenzofx8.github.io/kenzo-fx-academy/espace-etudiant.html"
+    }
+  });
+
+  if (error) {
+    showMessage("authMessage", error.message);
+    return;
+  }
+
+  if (data.session) {
+    showDashboard(data.user);
+  } else {
+    showMessage("authMessage", "Compte créé. Vérifiez votre email pour confirmer votre inscription, puis connectez-vous.");
   }
 });
 
-db.auth.getSession().then(({data,error})=>{
-  if(error)showMessage("Impossible de vérifier la session.","error");
-  showDashboard(data?.session||null);
+document.getElementById("forgotPassword").addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+
+  if (!email) {
+    showMessage("authMessage", "Saisissez d'abord votre adresse email.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://kenzofx8.github.io/kenzo-fx-academy/espace-etudiant.html"
+  });
+
+  showMessage("authMessage", error ? error.message : "Si cette adresse est enregistrée, un email de réinitialisation sera envoyé.");
 });
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showLogin();
+});
+
+document.getElementById("passwordForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const password = document.getElementById("newPassword").value;
+  const { error } = await db.auth.updateUser({ password });
+
+  showMessage("passwordMessage",
+    error ? error.message : "Mot de passe mis à jour. Vous pouvez continuer.");
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    authSection.classList.add("hidden");
+    dashboard.classList.add("hidden");
+    passwordSection.classList.remove("hidden");
+  } else if (session?.user) {
+    showDashboard(session.user);
+  } else if (event === "SIGNED_OUT") {
+    showLogin();
+  }
+});
+
+(async () => {
+  const { data } = await db.auth.getSession();
+  if (data.session?.user) {
+    showDashboard(data.session.user);
+  }
+})();
 </script>
 </body>
 </html>
