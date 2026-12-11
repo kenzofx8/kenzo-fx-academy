@@ -25,6 +25,7 @@ body {
   line-height: 1.7;
 }
 a { text-decoration: none; color: inherit; }
+
 header {
   position: sticky;
   top: 0;
@@ -51,6 +52,7 @@ nav {
 }
 nav a { color: #ddd; font-size: 14px; }
 nav a:hover { color: var(--gold); }
+
 .language {
   background: transparent;
   color: var(--gold);
@@ -59,6 +61,7 @@ nav a:hover { color: var(--gold); }
   cursor: pointer;
   border-radius: 5px;
 }
+
 .hero {
   min-height: 620px;
   padding: 110px 8%;
@@ -88,6 +91,7 @@ h1 span, .gold { color: var(--gold); }
   font-size: 18px;
   margin-bottom: 32px;
 }
+
 .button {
   display: inline-block;
   background: var(--gold);
@@ -96,6 +100,7 @@ h1 span, .gold { color: var(--gold); }
   border-radius: 5px;
   font-weight: bold;
   transition: .25s;
+  text-align: center;
 }
 .button:hover {
   background: var(--gold-light);
@@ -108,7 +113,9 @@ h1 span, .gold { color: var(--gold); }
   padding: 12px 22px;
   border-radius: 5px;
   margin-left: 10px;
+  text-align: center;
 }
+
 section { padding: 85px 8%; }
 .section-title {
   text-align: center;
@@ -119,6 +126,7 @@ section { padding: 85px 8%; }
   margin-bottom: 12px;
 }
 .section-title p { color: var(--muted); }
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
@@ -140,6 +148,7 @@ section { padding: 85px 8%; }
   margin-bottom: 14px;
 }
 .card p { color: #bbb; }
+
 .price {
   font-size: 34px;
   font-weight: bold;
@@ -147,6 +156,35 @@ section { padding: 85px 8%; }
   margin: 18px 0;
 }
 .price small { font-size: 14px; color: #aaa; }
+
+.student-access {
+  background: linear-gradient(120deg,#17130b,#0d0e12);
+  text-align: center;
+}
+.student-box {
+  max-width: 760px;
+  margin: auto;
+  padding: 45px 30px;
+  background: var(--panel);
+  border: 1px solid #6b542b;
+  border-radius: 12px;
+}
+.student-box h2 {
+  color: var(--gold);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+.student-box p {
+  color: #bbb;
+  margin-bottom: 25px;
+}
+.student-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .about {
   background: #101115;
   text-align: center;
@@ -156,10 +194,12 @@ section { padding: 85px 8%; }
   margin: auto;
 }
 .about-content p { color: #bbb; margin-top: 15px; }
+
 .contact {
   text-align: center;
   background: linear-gradient(120deg,#17130b,#090a0c);
 }
+
 footer {
   padding: 30px 8%;
   text-align: center;
@@ -173,12 +213,14 @@ footer strong { color: var(--gold); }
   font-size: 13px;
   margin-top: 22px;
 }
+
 @media(max-width:750px) {
   header { flex-wrap: wrap; }
   nav { width: 100%; flex-wrap: wrap; gap: 14px; }
   .hero { padding: 85px 7%; }
   .button-outline { margin: 12px 0 0; }
   section { padding: 65px 7%; }
+  .student-box { padding: 30px 18px; }
 }
 </style>
 </head>
@@ -191,29 +233,41 @@ footer strong { color: var(--gold); }
   <nav>
     <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
     <a href="#formation" data-fr="Formation" data-en="Training">Formation</a>
-    <a href="#signaux" data-fr="Signaux" data-en="Signals">Signaux</a>
+    <a href="#signaux" data-fr="Offres" data-en="Offers">Offres</a>
     <a href="#apropos" data-fr="À propos" data-en="About">À propos</a>
     <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
     <a href="documents.html" data-fr="Documents officiels" data-en="Official documents">Documents officiels</a>
+    <a href="espace-etudiant.html" class="gold" data-fr="Espace étudiant" data-en="Student area">Espace étudiant</a>
     <button class="language" id="languageButton" onclick="toggleLanguage()">EN</button>
   </nav>
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
   <div class="hero-content">
     <div class="eyebrow" data-fr="L'excellence dans l'apprentissage du trading" data-en="Excellence in trading education">
       L'excellence dans l'apprentissage du trading
     </div>
+
     <h1>
       <span>KENZO.FX</span><br>
-      <span data-fr="ACADEMY" data-en="ACADEMY">ACADEMY</span>
+      <span>ACADEMY</span>
     </h1>
+
     <p data-fr="Développez vos connaissances des marchés financiers grâce à une formation structurée, de l'analyse technique aux concepts SMC, ICT et CRT."
        data-en="Develop your financial market knowledge through structured training, from technical analysis to SMC, ICT and CRT concepts.">
       Développez vos connaissances des marchés financiers grâce à une formation structurée, de l'analyse technique aux concepts SMC, ICT et CRT.
     </p>
+
     <a href="#formation" class="button" data-fr="Découvrir la formation" data-en="Discover the training">Découvrir la formation</a>
+
+    <a href="espace-etudiant.html" class="button-outline" data-fr="Créer un compte / Se connecter" data-en="Register / Sign in">
+      Créer un compte / Se connecter
+    </a>
+
+    <br><br>
+
     <a href="https://wa.me/237681350696" target="_blank" rel="noopener" class="button-outline" data-fr="Nous contacter" data-en="Contact us">Nous contacter</a>
   </div>
 </section>
@@ -226,6 +280,7 @@ footer strong { color: var(--gold); }
       Un parcours pédagogique du niveau débutant vers un niveau avancé.
     </p>
   </div>
+
   <div class="cards">
     <article class="card">
       <h3 data-fr="Analyse technique" data-en="Technical analysis">Analyse technique</h3>
@@ -234,6 +289,7 @@ footer strong { color: var(--gold); }
         Comprendre les graphiques, les tendances, les structures de marché et les mouvements de prix.
       </p>
     </article>
+
     <article class="card">
       <h3>Smart Money Concepts</h3>
       <p data-fr="Découvrir les notions de liquidité, de structure et de déséquilibre des marchés."
@@ -241,6 +297,7 @@ footer strong { color: var(--gold); }
         Découvrir les notions de liquidité, de structure et de déséquilibre des marchés.
       </p>
     </article>
+
     <article class="card">
       <h3>ICT & CRT</h3>
       <p data-fr="Étudier les concepts ICT et CRT et leurs applications dans l'analyse des marchés."
@@ -248,6 +305,7 @@ footer strong { color: var(--gold); }
         Étudier les concepts ICT et CRT et leurs applications dans l'analyse des marchés.
       </p>
     </article>
+
     <article class="card">
       <h3 data-fr="Gestion du risque" data-en="Risk management">Gestion du risque</h3>
       <p data-fr="Apprendre les principes de gestion du capital, du risque et de la discipline."
@@ -255,6 +313,7 @@ footer strong { color: var(--gold); }
         Apprendre les principes de gestion du capital, du risque et de la discipline.
       </p>
     </article>
+
     <article class="card">
       <h3 data-fr="Psychologie du trading" data-en="Trading psychology">Psychologie du trading</h3>
       <p data-fr="Comprendre l'importance de la patience, de la discipline et de la maîtrise émotionnelle."
@@ -262,6 +321,7 @@ footer strong { color: var(--gold); }
         Comprendre l'importance de la patience, de la discipline et de la maîtrise émotionnelle.
       </p>
     </article>
+
     <article class="card">
       <h3 data-fr="Coaching individuel" data-en="Individual coaching">Coaching individuel</h3>
       <p data-fr="Un accompagnement pédagogique selon les modalités convenues avec l'Académie."
@@ -280,6 +340,7 @@ footer strong { color: var(--gold); }
       Choisissez le service qui correspond à vos objectifs d'apprentissage.
     </p>
   </div>
+
   <div class="cards">
     <article class="card">
       <h3 data-fr="Formation complète" data-en="Complete training">Formation complète</h3>
@@ -294,6 +355,7 @@ footer strong { color: var(--gold); }
         Contacter pour s'inscrire
       </a>
     </article>
+
     <article class="card">
       <h3 data-fr="Signaux mensuels" data-en="Monthly signals">Signaux mensuels</h3>
       <div class="price">30 000 <small>FCFA / <span data-fr="mois" data-en="month">mois</span></small></div>
@@ -310,12 +372,39 @@ footer strong { color: var(--gold); }
   </div>
 </section>
 
+<section class="student-access" id="espace-etudiant">
+  <div class="student-box">
+    <div class="eyebrow">KENZO.FX ACADEMY</div>
+
+    <h2 data-fr="Votre espace étudiant" data-en="Your student area">
+      Votre espace étudiant
+    </h2>
+
+    <p data-fr="Créez votre compte ou connectez-vous pour accéder à votre espace personnel, consulter vos inscriptions et retrouver vos documents."
+       data-en="Create your account or sign in to access your personal area, view your enrollments and find your documents.">
+      Créez votre compte ou connectez-vous pour accéder à votre espace personnel, consulter vos inscriptions et retrouver vos documents.
+    </p>
+
+    <div class="student-actions">
+      <a href="espace-etudiant.html" class="button" data-fr="Créer un compte étudiant" data-en="Create a student account">
+        Créer un compte étudiant
+      </a>
+
+      <a href="espace-etudiant.html" class="button-outline" data-fr="Se connecter" data-en="Sign in">
+        Se connecter
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="about" id="apropos">
   <div class="about-content">
     <div class="eyebrow">KENZO.FX ACADEMY</div>
+
     <h2 data-fr="Apprendre. Comprendre. Progresser." data-en="Learn. Understand. Progress.">
       Apprendre. Comprendre. Progresser.
     </h2>
+
     <p data-fr="Kenzo.Fx Academy est une initiative de formation consacrée à l'apprentissage des marchés financiers et au développement des compétences en analyse et en gestion du risque."
        data-en="Kenzo.Fx Academy is a training initiative focused on learning financial markets and developing analysis and risk management skills.">
       Kenzo.Fx Academy est une initiative de formation consacrée à l'apprentissage des marchés financiers et au développement des compétences en analyse et en gestion du risque.
@@ -325,25 +414,30 @@ footer strong { color: var(--gold); }
 
 <section class="contact" id="contact">
   <div class="section-title">
-    <h2 data-fr="Prêt à nous contacter ?" data-en="Ready to contact us?">Prêt à nous contacter ?</h2>
+    <h2 data-fr="Prêt à nous contacter ?" data-en="Ready to contact us?">Prêt à nous contacter?</h2>
     <p data-fr="Échangeons directement sur WhatsApp pour toute demande d'information et d'inscription."
        data-en="Contact us directly on WhatsApp for information and enrollment.">
       Échangeons directement sur WhatsApp pour toute demande d'information et d'inscription.
     </p>
   </div>
+
   <a class="button" href="https://wa.me/237681350696" target="_blank" rel="noopener">
     WhatsApp : +237 681 35 06 96
   </a>
+
   <p class="notice" data-fr="Le paiement est organisé directement avec l'Académie après prise de contact. Aucun paiement n'est effectué sur ce site."
      data-en="Payment is arranged directly with the Academy after contact. No payment is made on this website.">
     Le paiement est organisé directement avec l'Académie après prise de contact. Aucun paiement n'est effectué sur ce site.
   </p>
 </section>
+
 </main>
 
 <footer>
   <strong>KENZO.FX ACADEMY</strong>
+
   <p>© 2026 Kenzo.Fx Academy — <span data-fr="Tous droits réservés." data-en="All rights reserved.">Tous droits réservés.</span></p>
+
   <p data-fr="Le trading comporte des risques financiers. Aucun résultat n'est garanti. Ce site présente une activité de formation et ne constitue pas un conseil financier."
      data-en="Trading involves financial risk. No results are guaranteed. This website presents an educational service and does not constitute financial advice.">
     Le trading comporte des risques financiers. Aucun résultat n'est garanti. Ce site présente une activité de formation et ne constitue pas un conseil financier.
